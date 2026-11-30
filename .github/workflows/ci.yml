@@ -13,13 +13,14 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# The Lean project is at the repository root, so comparator.json,
-# formalization.yaml, the lakefile, lean-toolchain, lake-manifest.json and the
-# licence all sit alongside each other. scripts/verify-comparator.sh is the
-# upstream template script, unmodified, which assumes exactly this layout: it
-# runs the `lake comparator` bundled with the toolchain in lean-toolchain
-# (with its leanexport, NanoDa and con-ron), so a toolchain bump needs no
-# separate Comparator pin.
+# Adapted from the CI of https://github.com/carlok/diaz-modulus-lean and of
+# https://github.com/carlok/four-exponentials-trdeg-one-lean. The Lean project is at the
+# repository root, so comparator.json, formalization.yaml, the lakefile,
+# lean-toolchain, lake-manifest.json and the licence sit side by side, which is
+# the layout scripts/verify-comparator.sh assumes. That script is the library's
+# (the Palomar template's): it runs the `lake comparator` bundled with the
+# toolchain in lean-toolchain, with its leanexport, NanoDa and con-ron, so there
+# is no separate Comparator or lean4export pin.
 
 jobs:
   metadata:
@@ -54,7 +55,7 @@ jobs:
       - name: Check comparator.json against the configuration policy
         run: |
           python3 - <<'PY'
-          import json, pathlib, sys
+          import json, pathlib
 
           path = pathlib.Path("comparator.json")
           config = json.loads(path.read_text(encoding="utf-8"))
@@ -86,13 +87,15 @@ jobs:
           raise SystemExit(bool(failures))
           PY
 
-  challenge-size:
-    name: Check the Challenge review surface
+  sources:
+    name: Check Lean sources and the Challenge review surface
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Module headers and the 10,000-line cap on every Lean file
+        run: python3 scripts/check-lean-sources.py
       - name: Measure Challenge.lean against Palomar's limits
         run: |
           python3 - <<'PY'
@@ -109,21 +112,10 @@ jobs:
               print(f"::warning file={path}::over the preferred 300-line / 32 KiB review surface")
           PY
 
-
-  sources:
-    name: Module headers and the 10,000-line cap
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Check every Lean source file
-        run: python3 scripts/check-lean-sources.py
-
   build:
     name: Build with Lean
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -131,13 +123,13 @@ jobs:
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           build: true
-      - name: Axiom audit of the headline theorems
+      - name: Axiom audit of the compared and the library theorem
         run: python3 scripts/check_axioms.py
 
   comparator:
     name: Check statement against solution
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

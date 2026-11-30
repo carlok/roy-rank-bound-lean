@@ -2,14 +2,11 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "StrongSixExponentials.strong_six_exponentials",
-    "StrongSixExponentials.roy_rank_bound"
+    "RoyRankBound.roy_rank_bound_theorem",
+    "RoyRankBound.strong_six_exponentials_theorem",
+    "RoyRankBound.five_exponentials_theorem"
   ],
   "definition_names": [],
-  "permitted_axioms": [
-    "propext",
-    "Quot.sound",
-    "Classical.choice"
-  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
 }

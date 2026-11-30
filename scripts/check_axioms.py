@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Axiom audit for the compared theorem and the library theorem behind it.
+"""Axiom audit for the compared theorems and the library theorems behind them.
 
 Writes a throwaway Lean file outside the repository (every committed `.lean`
 file must use the module system, and this probe does not need to), runs it with
@@ -21,10 +21,12 @@ import tempfile
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 IMPORTS = ["Solution"]
 NAMES = [
-    "StrongSixExponentials.strong_six_exponentials",
-    "StrongSixExponentials.roy_rank_bound",
-    "Diaz.strongSixExponentials",
-    "Diaz.roy_rank_bound",
+    "RoyRankBound.roy_rank_bound_theorem",
+    "RoyRankBound.strong_six_exponentials_theorem",
+    "RoyRankBound.five_exponentials_theorem",
+    "RoyRankBound.roy_rank_bound",
+    "RoyRankBound.strong_six_exponentials_unconditional",
+    "RoyRankBound.five_exponentials",
 ]
 
 source = "".join(f"import {module}\n" for module in IMPORTS) + "".join(

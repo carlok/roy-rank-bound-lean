@@ -1,6 +1,6 @@
-name = "StrongSixExponentials"
+name = "RoyRankBound"
 version = "0.1.0"
-defaultTargets = ["Diaz", "Challenge", "Solution"]
+defaultTargets = ["RoyRankBound", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -9,13 +9,15 @@ relaxedAutoImplicit = false
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.35.0"
+rev = "v4.36.0"
 
 [[lean_lib]]
-name = "Diaz"
+name = "RoyRankBound"
 
 [[lean_lib]]
 name = "Challenge"
+roots = ["Challenge"]
 
 [[lean_lib]]
 name = "Solution"
+roots = ["Solution"]
