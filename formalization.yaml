@@ -179,8 +179,10 @@ related_formalizations:
       import closure (146 modules, 21,929 lines, at commit
       3fc838292d6b913ab98559daf5bef22a9683a149) with the import paths and the
       namespaces renamed, so that the theorems can be checked on their own. The
-      proofs are the same; corrections are made there first. The library also
-      proves results not included here.
+      proofs are the same; corrections are made there first. Both moved to
+      Lean 4.37.1 with the same proof updates in 19 modules (library commit
+      ac47318); no statement changed. The library also proves results not
+      included here.
   - id: "https://github.com/telaviv/strong-six-exponentials"
     relationship: independent
     note: >-
@@ -375,7 +377,7 @@ review:
   notes: >-
     Checks made: the Prove2Me platform checked and accepted the proofs when they
     were first submitted. This repository builds with lake build under
-    leanprover/lean4:v4.36.0 with Mathlib v4.36.0. #print axioms lists only
+    leanprover/lean4:v4.37.1 with Mathlib v4.37.1. #print axioms lists only
     propext, Classical.choice and Quot.sound for the three compared theorems
     and for the three library theorems. Each compared statement is the same
     Lean term in Challenge.lean and in Solution.lean, checked by printing the

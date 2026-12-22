@@ -113,7 +113,9 @@ to, is **https://github.com/carlok/diaz-modulus-lean**. There the theorems are
 closure at commit `3fc8382`, 21,929 lines in the original, copied verbatim apart from the
 renamed import paths and namespaces (`Diaz` to `RoyRankBound`, `Transcendence` to
 `RoyRankBound.Transcendence`). Each file's header names the file it came from. Corrections are
-made in the library first.
+made in the library first. For Lean 4.37.1 (22 December 2026) proof steps in 19 of the modules
+were updated for the new Mathlib, the same updates as in the library's own move (commit
+`ac47318`); no statement changed.
 
 131 of the modules come from `Diaz/Mirror/`: each is a proof submitted to the Prove2Me platform
 and accepted there. The other 15 are library modules from `Diaz/`, the base the mirrored proofs

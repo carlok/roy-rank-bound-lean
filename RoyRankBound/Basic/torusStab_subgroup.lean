@@ -66,21 +66,23 @@ theorem stab_preimage_eq {A₀ A₁ : Type*} [Fintype A₀] [Fintype A₁]
     {z | z * g ∈ torusZero 𝔭} = torusZero 𝔭 := by
   have := h𝔭
   obtain ⟨⟨e, -, -, hJe, -, hZe⟩, -, -⟩ := torusTransl_algEquiv g
-  have hpe : (𝔭.map e).IsPrime := Ideal.map_isPrime_of_equiv e
-  have hJpe : torusIdeal ℂ A₀ A₁ ≤ 𝔭.map e := hJe ▸ Ideal.map_mono hJ
-  have hle : 𝔭.map e ≤ 𝔭 := by
-    have hsub : torusZero 𝔭 ⊆ torusZero (𝔭.map e) := by
+  have hcoe : (RingHomClass.toRingHom e : MvPolynomial (A₀ ⊕ (A₁ × Bool)) ℂ →+* _) = (e.toRingEquiv : _ →+* _) :=
+    RingHom.ext fun _ => rfl
+  have hpe : (𝔭.map (RingHomClass.toRingHom e)).IsPrime := by rw [hcoe]; exact Ideal.map_isPrime_of_equiv e.toRingEquiv
+  have hJpe : torusIdeal ℂ A₀ A₁ ≤ 𝔭.map (RingHomClass.toRingHom e) := hJe ▸ Ideal.map_mono hJ
+  have hle : 𝔭.map (RingHomClass.toRingHom e) ≤ 𝔭 := by
+    have hsub : torusZero 𝔭 ⊆ torusZero (𝔭.map (RingHomClass.toRingHom e)) := by
       rw [hZe]
       exact fun z hz => hg z hz
-    calc 𝔭.map e = (𝔭.map e).radical := hpe.radical.symm
-      _ = torusVanishing (torusZero (𝔭.map e)) := (torusVanishing_torusZero _ hJpe).1.symm
+    calc 𝔭.map (RingHomClass.toRingHom e) = (𝔭.map (RingHomClass.toRingHom e)).radical := hpe.radical.symm
+      _ = torusVanishing (torusZero (𝔭.map (RingHomClass.toRingHom e))) := (torusVanishing_torusZero _ hJpe).1.symm
       _ ≤ torusVanishing (torusZero 𝔭) := torusVanishing_anti hsub
       _ = 𝔭 := by rw [(torusVanishing_torusZero 𝔭 hJ).1, h𝔭.radical]
-  have heq : 𝔭.map e = 𝔭 := by
+  have heq : 𝔭.map (RingHomClass.toRingHom e) = 𝔭 := by
     by_contra hne
     have hlt := Ideal.height_add_one_le_of_lt_of_isPrime (lt_of_le_of_ne hle hne)
-    have hh : (𝔭.map e).height = 𝔭.height := RingEquiv.height_map e.toRingEquiv 𝔭
-    have hfin : (𝔭.map e).height ≠ ⊤ := Ideal.height_ne_top_of_isPrime
+    have hh : (𝔭.map (RingHomClass.toRingHom e)).height = 𝔭.height := by rw [hcoe]; exact RingEquiv.height_map e.toRingEquiv 𝔭
+    have hfin : (𝔭.map (RingHomClass.toRingHom e)).height ≠ ⊤ := Ideal.height_ne_top_of_isPrime
     rw [ENat.add_one_le_iff hfin, hh] at hlt
     exact lt_irrefl _ hlt
   rw [← hZe, heq]

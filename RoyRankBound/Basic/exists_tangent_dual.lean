@@ -135,7 +135,7 @@ theorem exists_tangent_dual {K A₀ A₁ : Type*} [Field K] [Fintype A₀] [Fint
     intro i j
     have : g (β (w i)) = bU i := by
       rw [hwβ]; exact LinearMap.congr_fun hg (bU i)
-    simp [φ, this, Finsupp.single_apply]
+    simp [φ, this, Finsupp.single_apply, eq_comm]
   let P : Fin (Module.finrank K U) → MvPolynomial (A₀ ⊕ (A₁ × Bool)) K := fun j =>
     ∑ h, C (φ j ((fun h' => if h = h' then (1 : K) else 0), 0)) * linForm (A₁ := A₁) (ℓ h) +
     ∑ k, C (φ j (0, fun k' => if k = k' then (1 : K) else 0)) * (torusMono (A₀ := A₀) (ψ k) - 1)

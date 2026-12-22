@@ -102,8 +102,8 @@ theorem hlow_le_boxHilb {A₀ A₁ B₁ : Type*} [Fintype A₀] [Fintype A₁] [
     rw [hx] at h1
     simp only [hy] at h2
     exact hne (hRinc s' hs' s hs ⟨h1, h2⟩).symm
-  have hcopR : Pairwise fun i j : ↥Rₑ => (torusVanishing (Γ : Set (TorusGroup ℂ A₀ A₁))).map (e i.1) ⊔
-      (torusVanishing (Γ : Set (TorusGroup ℂ A₀ A₁))).map (e j.1) = ⊤ := by
+  have hcopR : Pairwise fun i j : ↥Rₑ => (torusVanishing (Γ : Set (TorusGroup ℂ A₀ A₁))).map (RingHomClass.toRingHom (e i.1)) ⊔
+      (torusVanishing (Γ : Set (TorusGroup ℂ A₀ A₁))).map (RingHomClass.toRingHom (e j.1)) = ⊤ := by
     intro i j hij
     rw [(he i.1).2.2.2.1, (he j.1).2.2.2.1]
     exact hcop _ _ (hinc i.1 i.2 j.1 j.2 fun h => hij (Subtype.ext h))
@@ -112,7 +112,7 @@ theorem hlow_le_boxHilb {A₀ A₁ B₁ : Type*} [Fintype A₀] [Fintype A₁] [
     (fun i : ↥Rₑ => e i.1) (fun i T => (he i.1).2.1 T) hcopR
   refine ⟨C₂ + M₀ • CQ, fun t _ => ?_⟩
   have hJsub : torusVanishing {z | ∃ s : B₁ → ℤ, (∀ b, |s b| ≤ (M₁ : ℤ)) ∧ ∃ γ ∈ Γ, z = hmePoint u a s * γ}
-      ≤ ⨅ i : ↥Rₑ, (torusVanishing (Γ : Set (TorusGroup ℂ A₀ A₁))).map (e i.1) := by
+      ≤ ⨅ i : ↥Rₑ, (torusVanishing (Γ : Set (TorusGroup ℂ A₀ A₁))).map (RingHomClass.toRingHom (e i.1)) := by
     refine le_iInf fun i => ?_
     rw [(he i.1).2.2.2.1]
     intro f hf
